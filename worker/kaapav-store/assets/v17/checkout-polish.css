@@ -1,0 +1,17 @@
+/* Checkout presentation only. Native order/payment code is unchanged. */
+@font-face{font-family:'KAAPAV Atelier Serif';font-weight:400;font-display:swap;src:url('/assets/v17/11acad388a3ab61da57ffb6b.woff') format('woff')}
+@font-face{font-family:'KAAPAV Atelier Sans';font-weight:400;font-display:swap;src:url('/assets/v17/619efe9b2622f5b19f7a164a.woff') format('woff')}
+@font-face{font-family:'KAAPAV Atelier Sans';font-weight:700;font-display:swap;src:url('/assets/v17/b0ab48c805d577ce4bbf9d1a.woff') format('woff')}
+:root{--serif:'KAAPAV Atelier Serif',Georgia,serif;--sans:'KAAPAV Atelier Sans',Arial,sans-serif;--ink:#35222d;--muted:#665750;--bg-mesh:#fcf9f4;--gold:#b2986e}
+body #kpv-checkout-modal{font-family:var(--sans);border-radius:12px;background:#fffdfa;color:#35222d;max-height:calc(100dvh - 20px)}
+body #kpv-checkout-modal .kpv-co-header{background:#fcf9f4;border-radius:12px 12px 0 0;border-bottom:1px solid #e1d5c6}
+body #kpv-checkout-modal .kpv-form-section-title{color:#602e46}
+body #kpv-checkout-modal .kpv-field-wrap input,body #kpv-checkout-modal .kpv-coupon-box input{font-size:16px;min-width:0;min-height:44px;border-radius:4px;border-color:#cdbfb4;color:#35222d;background:#fff}
+body #kpv-checkout-modal .kpv-field-wrap{min-width:0}
+body #kpv-checkout-modal .kpv-field-wrap input:focus-visible,body #kpv-checkout-modal button:focus-visible{outline:2px solid #602e46;outline-offset:2px}
+body #kpv-checkout-modal .kpv-order-review-box{background:#fcf9f4;border-color:#e1d5c6;border-radius:6px}
+body #kpv-checkout-modal .kpv-btn-pay-now{background:#602e46;color:#fffdfa;border-radius:5px;font-family:var(--sans);letter-spacing:.035em;min-height:50px}
+body #kpv-checkout-modal .kpv-co-close{min-width:44px;min-height:44px}
+@media(max-width:480px){body #kpv-checkout-modal{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}body #kpv-checkout-modal .kpv-co-header{padding:12px 16px}body #kpv-checkout-modal .kpv-co-body{padding:16px}body #kpv-checkout-modal .kpv-form-grid{gap:10px}body #kpv-checkout-modal .kpv-field-wrap input{padding:10px 8px}}
+@media(max-width:345px){body #kpv-checkout-modal .kpv-form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body #kpv-checkout-modal{transition:none}}

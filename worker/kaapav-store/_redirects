@@ -1,3 +1,19 @@
+# Packaging-only aliases for byte-identical legacy logo files
+/about-us/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/assets/logo.png /assets/kaapav-logo.png 200
+/category/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/category/assets/logo.png /assets/kaapav-logo.png 200
+/category/earrings/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/category/earrings/assets/logo.png /assets/kaapav-logo.png 200
+/contact-us/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/privacy-policy/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/return-policy/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/shipping-policy/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+/terms-of-service/assets/kaapav-logo.png /assets/kaapav-logo.png 200
+
+/cart /cart/index.html 200
+/wishlist /wishlist/index.html 200
+/category/new-arrivals /category/new-arrivals/index.html 200
 # Category Routes
 /category/earrings /category/earrings/index.html 200
 /category/necklaces /category/necklaces/index.html 200
@@ -10,9 +26,15 @@
 # Checkout & Cart
 /checkout /checkout/index.html 200
 /checkout/* /checkout/index.html 200
-/cart /shop/index.html 200
 
 # Legacy Odoo Category Routes (301 Permanent SEO Redirects)
+/shop/category/bestsellers /category/bestsellers/index.html 301
+/shop/category/earrings /category/earrings/index.html 301
+/shop/category/necklaces /category/necklaces/index.html 301
+/shop/category/bracelets /category/bracelets/index.html 301
+/shop/category/rings /category/rings/index.html 301
+/shop/category/pendants /category/pendants/index.html 301
+/shop/category/sets /category/sets/index.html 301
 /shop/category/all-jewellery-earrings-21 /category/earrings/index.html 301
 /shop/category/all-jewellery-necklace-19 /category/necklaces/index.html 301
 /shop/category/all-jewellery-bracelets-13 /category/bracelets/index.html 301
@@ -23,6 +45,7 @@
 
 # Legacy Odoo Product Routes
 /shop/product/* /product/index.html 200
+/shop/* /product/index.html 200
 
 # Policy & Help Routes
 /return-policy /return-policy/index.html 200
@@ -34,8 +57,10 @@
 /terms /terms-of-service/index.html 200
 /about-us /about-us/index.html 200
 /about /about-us/index.html 200
+/aboutus /about-us/index.html 200
 /contact-us /contact-us/index.html 200
 /contactus /contact-us/index.html 200
+/contact /contact-us/index.html 200
 /faq /faq/index.html 200
 
 # Product & Shop

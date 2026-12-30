@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>My Account | KAAPAV Fashion Jewellery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#FAF7F2; --card:#FFFFFF; --ink:#1C1917; --ink-soft:#4A3E31; --muted:#78716C;
+      --gold:#C49432; --gold-l:#D4A84B; --gold-d:#9A7424; --gold-pale:rgba(196,148,50,0.08);
+      --maroon:#5C1324; --maroon-d:#380B16; --maroon-l:#7A1C30;
+      --border:#EDE8DF; --glass-border:rgba(198,162,106,0.22);
+      --glass-blur:blur(18px);
+      --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",-apple-system,BlinkMacSystemFont,sans-serif;
+      --radius:16px; --shadow:0 4px 24px rgba(56,11,22,0.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;transition:all .25s cubic-bezier(.16,1,.3,1)}img{display:block;max-width:100%}
+
+    /* Announcement Bar */
+    .top-announcement-bar{background:linear-gradient(90deg,#380B16,#5C1324,#380B16);color:#FDF4DC;padding:9px 16px;text-align:center;font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;z-index:1000}
+    .top-announcement-bar strong{color:#F5D77F;font-weight:700}
+
+    /* Header */
+    .kaapav-main-header{background:rgba(250,247,242,.85);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-border);position:sticky;top:0;z-index:999;box-shadow:0 4px 20px rgba(56,11,22,.04)}
+    .header-shell{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;min-height:70px}
+    .header-brand-wrap{display:flex;align-items:center;text-decoration:none}
+    .header-logo-img{height:44px;width:auto;object-fit:contain}
+    .header-nav-menu{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);list-style:none;margin:0;padding:0}
+    .nav-link-item{font-size:12.5px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;color:#6C511B;text-decoration:none;padding:8px 0;transition:color .2s}
+    .nav-link-item:hover,.nav-link-item.active{color:var(--maroon)}
+    .header-actions-wrap{display:flex;align-items:center;gap:10px}
+    .hdr-btn-circle{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--glass-border);background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--ink);transition:all .25s}
+    .hdr-btn-circle:hover{border-color:var(--gold);background:rgba(255,255,255,.9);transform:translateY(-1px)}
+    .hdr-cart-badge{position:absolute;top:-4px;right:-4px;background:var(--maroon);color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:2px 6px;min-width:16px;text-align:center}
+
+    /* Page */
+    .page-wrap{flex:1;padding:40px 0 80px}
+    .shell{width:min(1320px,calc(100% - 32px));margin:auto}
+
+    /* Login Section */
+    .login-hero{max-width:520px;margin:60px auto;text-align:center}
+    .login-hero-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),rgba(196,148,50,0.15));border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:32px;box-shadow:0 8px 32px rgba(196,148,50,0.12)}
+    .login-hero h1{font-family:var(--serif);font-size:clamp(32px,5vw,44px);font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.15}
+    .login-hero p{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.7}
+    .login-hero .btn-gold{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 20px rgba(196,148,50,0.3);transition:all .3s}
+    .login-hero .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,148,50,0.4)}
+
+    /* Dashboard */
+    .dash-greeting{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+    .dash-greeting h1{font-family:var(--serif);font-size:clamp(26px,3.5vw,36px);font-weight:500}
+    .dash-greeting h1 span{color:var(--gold-d)}
+    .dash-greeting p{font-size:13px;color:var(--muted);margin-top:4px}
+    .btn-signout{padding:10px 24px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:all .2s}
+    .btn-signout:hover{border-color:var(--gold-d);color:var(--gold-d)}
+
+    /* Tabs */
+    .dash-tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:32px;overflow-x:auto}
+    .dash-tab{padding:14px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+    .dash-tab:hover{color:var(--ink)}
+    .dash-tab.active{color:var(--gold-d);border-bottom-color:var(--gold-d);font-weight:600}
+    .tab-content{display:none}.tab-content.active{display:block}
+
+    /* Orders */
+    .order-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,rgba(250,247,242,.5) 100%);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+    .order-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(56,11,22,.08)}
+    .order-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+    .order-id{font-weight:600;font-size:14px;color:var(--ink)}
+    .order-date{font-size:12px;color:var(--muted)}
+    .order-status{display:inline-block;padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .status-delivered{background:#E8F5E9;color:#2E7D32}
+    .status-shipped{background:#E3F2FD;color:#1565C0}
+    .status-processing{background:#FFF3E0;color:#E65100}
+    .status-pending{background:#FBE9E7;color:#C62828}
+    .status-return{background:#F3E5F5;color:#6A1B9A}
+    .order-items{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .order-item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px 12px;border-radius:10px;border:1px solid var(--border);flex:1;min-width:200px}
+    .order-item img{width:50px;height:50px;border-radius:8px;object-fit:cover;border:1px solid var(--border)}
+    .order-item-name{font-size:13px;font-weight:500;color:var(--ink)}
+    .order-item-sku{font-size:11px;color:var(--muted);margin-top:2px}
+    .order-total{display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:14px;font-weight:600;color:var(--ink)}
+    .order-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .btn-sm{padding:8px 16px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.06em;border:1.5px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;transition:all .2s}
+    .btn-sm:hover{border-color:var(--gold);color:var(--gold-d)}
+    .btn-sm.gold{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;border-color:var(--gold)}
+    .btn-sm.gold:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(196,148,50,.3)}
+    .btn-sm.danger{color:#C0392B;border-color:#E6B0AA}.btn-sm.danger:hover{background:#FDEDEC}
+
+    /* Wishlist */
+    .wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+    .wish-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff;transition:all .3s;box-shadow:var(--shadow)}
+    .wish-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(56,11,22,.1)}
+    .wish-card img{width:100%;aspect-ratio:1;object-fit:cover}
+    .wish-info{padding:14px}
+    .wish-name{font-size:13px;font-weight:500;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+    .wish-price{font-size:14px;color:var(--gold-d);font-weight:600}
+    .wish-remove{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);border:none;color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .wish-remove:hover{background:#fff;color:#C0392B;transform:scale(1.1)}
+    .wish-card{position:relative}
+
+    /* Returns */
+    .return-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,rgba(250,247,242,.5) 100%);box-shadow:var(--shadow)}
+    .return-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .return-meta{font-size:12px;color:var(--muted);line-height:1.7}
+
+    /* Login Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(56,11,22,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+    .modal-overlay.show{opacity:1;pointer-events:auto}
+    .modal-box{background:#fff;border-radius:20px;padding:40px;max-width:440px;width:92%;box-shadow:0 24px 80px rgba(56,11,22,.25);transform:translateY(20px) scale(.97);transition:transform .3s;position:relative}
+    .modal-overlay.show .modal-box{transform:translateY(0) scale(1)}
+    .modal-logo{text-align:center;margin-bottom:24px}
+    .modal-logo img{height:48px;margin:auto}
+    .modal-title{text-align:center;font-family:var(--serif);font-size:30px;font-weight:500;margin-bottom:6px}
+    .modal-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+    .input-group{margin-bottom:18px}
+    .input-group label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+    .input-group input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--sans);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+    .input-group input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,148,50,0.1)}
+    .btn-primary{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;border:none;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 20px rgba(196,148,50,0.3);transition:all .3s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(196,148,50,0.4)}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+    .otp-note{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+    .otp-timer{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+    .otp-timer a{color:var(--gold-d);font-weight:600;cursor:pointer}
+    .otp-timer a:hover{text-decoration:underline}
+    .error-msg{color:#C0392B;font-size:12px;margin-top:8px;display:none}
+    .close-modal{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--muted);transition:all .2s}
+    .close-modal:hover{background:#fff;border-color:var(--gold);color:var(--gold-d)}
+
+    /* Return Modal */
+    .select-group{margin-bottom:14px}
+    .select-group label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+    .select-group select,.select-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:var(--sans);background:var(--bg);transition:border-color .2s}
+    .select-group select:focus,.select-group textarea:focus{outline:none;border-color:var(--gold)}
+    .select-group textarea{min-height:80px;resize:vertical}
+
+    /* Empty */
+    .empty-state{text-align:center;padding:64px 24px;color:var(--muted)}
+    .empty-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--gold-pale),rgba(196,148,50,0.12));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;border:1.5px solid var(--glass-border)}
+    .empty-state h3{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:8px}
+    .empty-state p{font-size:13px;margin-bottom:24px;line-height:1.6}
+    .empty-state .btn-gold{display:inline-flex;padding:12px 28px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:all .3s}
+    .empty-state .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,148,50,.3)}
+
+    /* Toast */
+    .toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;font-size:13px;z-index:1000;opacity:0;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.success{background:#2E7D32}.toast.error{background:#C0392B}
+
+    /* Footer */
+    .kaapav-footer{--gold:#c6a26a;--ink:#1c1c1c;--muted:#6f6f6f;background:#fffdf9;border-top:1px solid rgba(198,162,106,.35);padding:64px 20px 32px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .kaapav-footer-grid{max-width:1200px;margin:0 auto 32px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;align-items:start}
+    .kaapav-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .kaapav-footer-contact{font-size:13.5px;color:var(--muted);line-height:1.8}
+    .kaapav-footer-contact a.footer-contact-link{color:var(--ink);text-decoration:none;font-weight:500;transition:color .3s}
+    .kaapav-footer-contact a.footer-contact-link:hover{color:var(--gold);text-decoration:underline}
+    .kaapav-footer-col h4{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:18px;display:inline-block;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+    .kaapav-footer-col ul{list-style:none;padding:0;margin:0}
+    .kaapav-footer-col li{margin-bottom:10px}
+    .kaapav-footer-col ul a{font-size:13.5px;color:var(--muted);text-decoration:none;transition:color .3s}
+    .kaapav-footer-col ul a:hover{color:var(--gold)}
+    .kaapav-footer-bottom{border-top:1px solid rgba(198,162,106,.25);padding-top:20px;margin-top:20px;text-align:center;font-size:12.5px;color:#888}
+    @media(max-width:900px){.kaapav-footer-grid{grid-template-columns:1fr 1fr;gap:28px}.header-nav-menu{display:none}}
+    @media(max-width:560px){.kaapav-footer{padding:48px 16px 28px}.kaapav-footer-grid{grid-template-columns:1fr;text-align:center}.kaapav-footer-brand{align-items:center;text-align:center}.wish-grid{grid-template-columns:repeat(2,1fr)}.dash-tab{padding:12px 14px;font-size:11px}}
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="top-announcement-bar">
+    <span>Free Express Delivery on all orders above <strong>Rs 498</strong> &bull; Anti-Tarnish 18K Gold Plated</span>
+  </div>
+
+  <!-- Header -->
+  <header class="kaapav-main-header">
+    <div class="header-shell">
+      <a href="../index.html" class="header-brand-wrap" title="KAAPAV Home">
+        <img src="../assets/logo.png" onerror="this.src='https://www.kaapav.com/web/image/website/3/logo/KAAPAV?unique=3432751'" alt="KAAPAV Logo" class="header-logo-img">
+      </a>
+      <nav class="header-nav-menu">
+        <a href="../shop/index.html" class="nav-link-item">All Jewellery</a>
+        <a href="../category/earrings/index.html" class="nav-link-item">Earrings</a>
+        <a href="../category/necklaces/index.html" class="nav-link-item">Necklaces</a>
+        <a href="../category/bracelets/index.html" class="nav-link-item">Bracelets</a>
+        <a href="../category/rings/index.html" class="nav-link-item">Rings</a>
+        <a href="../category/pendants/index.html" class="nav-link-item">Pendants</a>
+        <a href="../category/sets/index.html" class="nav-link-item">Sets</a>
+      </nav>
+      <div class="header-actions-wrap">
+        <a href="../shop/index.html" class="hdr-btn-circle" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+        <button class="hdr-btn-circle" onclick="window.KaapavStore&&window.KaapavStore.openCartDrawer&&window.KaapavStore.openCartDrawer()" title="Shopping Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="shell">
+
+      <!-- Login Section -->
+      <div id="loginSection">
+        <div class="login-hero">
+          <div class="login-hero-icon">👤</div>
+          <h1>My Account</h1>
+          <p>Sign in to view your <span id="platformWord">Website</span> orders, manage your wishlist, and request returns — all in one place.</p>
+          <button class="btn-gold" onclick="openLoginModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Sign in with Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dashboardSection" style="display:none">
+        <div class="dash-greeting">
+          <div>
+            <h1>Welcome, <span id="custName"></span></h1>
+            <p id="custEmail"></p>
+          </div>
+          <button class="btn-signout" onclick="logout()">Sign Out</button>
+        </div>
+
+        <div class="dash-tabs">
+          <div class="dash-tab active" data-tab="orders"><span id="tabOrdersLabel">My Orders</span></div>
+          <div class="dash-tab" data-tab="wishlist">Wishlist</div>
+          <div class="dash-tab" data-tab="returns">Returns & Exchanges</div>
+        </div>
+
+        <div class="tab-content active" id="tab-orders">
+          <div id="ordersList">
+            <div class="empty-state">
+              <div class="empty-icon">📦</div>
+              <h3>No orders yet</h3>
+              <p>Start shopping on WhatsApp and your <span class="p-word">Website</span> orders will appear here.</p>
+              <a href="https://wa.me/919148330016?text=Hi%20I%27d%20like%20to%20order" target="_blank" class="btn-gold">Shop on WhatsApp →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-wishlist">
+          <div id="wishGrid">
+            <div class="empty-state">
+              <div class="empty-icon">💛</div>
+              <h3>Your wishlist is empty</h3>
+              <p>Browse our collection and save pieces you love.</p>
+              <a href="../shop/index.html" class="btn-gold">Browse Jewellery →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-returns">
+          <div id="returnsList">
+            <div class="empty-state">
+              <div class="empty-icon">🔄</div>
+              <h3>No return requests</h3>
+              <p>Items can be returned or exchanged within 7 days of delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeLoginModal()">✕</button>
+      <div class="modal-logo">
+        <img src="../assets/logo.png" onerror="this.src='https://www.kaapav.com/web/image/website/3/logo/KAAPAV?unique=3432751'" alt="KAAPAV">
+      </div>
+      <div id="otpStep1">
+        <div class="modal-title">Welcome Back</div>
+        <div class="modal-sub">Enter your email to receive a one-time password</div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="error-msg" id="loginError"></div>
+        <button class="btn-primary" id="sendOtpBtn" onclick="sendOTP()">Send OTP</button>
+      </div>
+      <div id="otpStep2" style="display:none">
+        <div class="modal-title">Verify OTP</div>
+        <div class="modal-sub">Enter the 6-digit code sent to<br><strong id="otpEmailDisplay"></strong></div>
+        <div class="input-group">
+          <label>One-Time Password</label>
+          <input type="text" id="otpInput" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" style="text-align:center;font-size:20px;letter-spacing:8px">
+        </div>
+        <div class="error-msg" id="otpError"></div>
+        <button class="btn-primary" id="verifyOtpBtn" onclick="verifyOTP()">Verify & Sign In</button>
+        <div class="otp-timer" id="otpTimer">Resend OTP in <span id="otpCountdown">60</span>s</div>
+        <div class="otp-timer" id="resendLink" style="display:none"><a onclick="resendOTP()">Resend OTP</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Return Modal -->
+  <div class="modal-overlay" id="returnModal">
+    <div class="modal-box" style="max-width:500px">
+      <button class="close-modal" onclick="closeReturnModal()">✕</button>
+      <div class="modal-logo">
+        <img src="../assets/logo.png" onerror="this.src='https://www.kaapav.com/web/image/website/3/logo/KAAPAV?unique=3432751'" alt="KAAPAV">
+      </div>
+      <div class="modal-title" style="font-size:24px">Return / Exchange</div>
+      <div class="modal-sub" id="returnOrderInfo"></div>
+      <div class="select-group">
+        <label>Request Type</label>
+        <select id="returnType">
+          <option value="return">Return (Refund)</option>
+          <option value="exchange">Exchange (Different Item)</option>
+        </select>
+      </div>
+      <div class="select-group">
+        <label>Reason</label>
+        <select id="returnReason">
+          <option value="">Select a reason</option>
+          <option value="wrong_item">Wrong item received</option>
+          <option value="damaged">Item is damaged / defective</option>
+          <option value="not_as_described">Not as described</option>
+          <option value="size_issue">Size issue</option>
+          <option value="quality_issue">Quality not satisfactory</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="select-group">
+        <label>Additional Details (optional)</label>
+        <textarea id="returnNotes" placeholder="Describe the issue..."></textarea>
+      </div>
+      <div class="error-msg" id="returnError"></div>
+      <button class="btn-primary" onclick="submitReturnRequest()">Submit Request</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:14px;line-height:1.7;text-align:center">Returns accepted within 7 days of delivery. Unboxing video may be required.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = 'https://wa.kaapav.com';
+    const isCatalogue = location.hostname === 'catalogue.kaapav.com';
+    const PLATFORM_LABEL = isCatalogue ? 'Catalogue' : 'Website';
+    let token = localStorage.getItem('kaapav_customer_token');
+    let customerData = null;
+    let returnOrderId = null;
+    let otpCountInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('platformWord').textContent = PLATFORM_LABEL;
+      document.querySelectorAll('.p-word').forEach(el => el.textContent = PLATFORM_LABEL);
+      document.getElementById('tabOrdersLabel').textContent = 'My ' + PLATFORM_LABEL + ' Orders';
+      if (token) loadDashboard();
+      document.querySelectorAll('.dash-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+      });
+    });
+
+    function openLoginModal() { document.getElementById('loginModal').classList.add('show'); document.getElementById('loginEmail').focus(); }
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+      document.getElementById('otpStep1').style.display = '';
+      document.getElementById('otpStep2').style.display = 'none';
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('otpInput').value = '';
+      hideError('loginError'); hideError('otpError');
+    }
+
+    async function sendOTP() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email || !email.includes('@')) { showError('loginError', 'Enter a valid email address'); return; }
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(API + '/api/customer/auth/send-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('otpStep1').style.display = 'none';
+          document.getElementById('otpStep2').style.display = '';
+          document.getElementById('otpEmailDisplay').textContent = email;
+          startOtpCountdown();
+          document.getElementById('otpInput').focus();
+        } else { showError('loginError', data.error || 'Failed to send OTP'); }
+      } catch(e) { showError('loginError', 'Network error. Try again.'); }
+      btn.disabled = false; btn.textContent = 'Send OTP';
+    }
+
+    async function verifyOTP() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const otp = document.getElementById('otpInput').value.trim();
+      if (!otp || otp.length !== 6) { showError('otpError', 'Enter the 6-digit OTP'); return; }
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+      try {
+        const res = await fetch(API + '/api/customer/auth/verify-otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, otp }) });
+        const data = await res.json();
+        if (data.success && data.token) {
+          token = data.token;
+          localStorage.setItem('kaapav_customer_token', token);
+          closeLoginModal();
+          loadDashboard();
+        } else { showError('otpError', data.error || 'Invalid OTP'); }
+      } catch(e) { showError('otpError', 'Network error. Try again.'); }
+      btn.disabled = false; btn.textContent = 'Verify & Sign In';
+    }
+
+    function startOtpCountdown() {
+      let sec = 60;
+      document.getElementById('otpTimer').style.display = '';
+      document.getElementById('resendLink').style.display = 'none';
+      document.getElementById('otpCountdown').textContent = sec;
+      clearInterval(otpCountInterval);
+      otpCountInterval = setInterval(() => {
+        sec--;
+        document.getElementById('otpCountdown').textContent = sec;
+        if (sec <= 0) { clearInterval(otpCountInterval); document.getElementById('otpTimer').style.display = 'none'; document.getElementById('resendLink').style.display = ''; }
+      }, 1000);
+    }
+
+    async function resendOTP() { await sendOTP(); }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch(API + '/api/customer/me', { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!res.ok) { logout(); return; }
+        const data = await res.json();
+        if (!data.success) { logout(); return; }
+        customerData = data.customer || data;
+        document.getElementById('custName').textContent = customerData.name || customerData.email?.split('@')[0] || 'Customer';
+        document.getElementById('custEmail').textContent = customerData.email || '';
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = '';
+        loadOrders(); loadWishlist(); loadReturns();
+      } catch(e) { logout(); }
+    }
+
+    async function loadOrders() {
+      try {
+        const res = await fetch(API + '/api/customer/orders', { headers: { 'Authorization': 'Bearer ' + token } });
+        const data = await res.json();
+        if (data.success && data.orders && data.orders.length > 0) renderOrders(data.orders);
+      } catch(e) {}
+    }
+
+    function renderOrders(orders) {
+      document.getElementById('ordersList').innerHTML = orders.map(o => {
+        const sc = o.status === 'delivered' ? 'status-delivered' : o.status === 'shipped' ? 'status-shipped' : o.status === 'processing' ? 'status-processing' : o.status === 'return_requested' ? 'status-return' : 'status-pending';
+        const items = o.items || [];
+        const canReturn = o.status === 'delivered' && o.delivered_at && (Date.now() - new Date(o.delivered_at).getTime()) < 7*24*60*60*1000;
+        return `<div class="order-card">
+          <div class="order-header">
+            <div><span class="order-id">${o.order_id||o.id}</span> &nbsp; <span class="order-date">${o.created_at?new Date(o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</span></div>
+            <span class="order-status ${sc}">${(o.status||'').replace(/_/g,' ').toUpperCase()}</span>
+          </div>
+          <div class="order-items">${items.map(i=>`<div class="order-item"><img src="${i.image||i.image_url||''}" alt="" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 50 50%22><rect fill=%22%23f0ebe3%22 width=%2250%22 height=%2250%22/></svg>'"><div><div class="order-item-name">${i.name||i.product_name||''}</div><div class="order-item-sku">${i.sku||''}</div></div></div>`).join('')}</div>
+          <div class="order-total">Total: ₹${(o.total||o.total_amount||0).toLocaleString('en-IN')}</div>
+          ${canReturn?`<div class="order-actions"><button class="btn-sm gold" onclick="openReturnModal('${o.order_id||o.id}')">Return / Exchange</button><a href="https://wa.me/919148330016?text=Help%20with%20order%20${o.order_id||o.id}" target="_blank"><button class="btn-sm">Chat on WhatsApp</button></a></div>`:`<div class="order-actions"><a href="https://wa.me/919148330016?text=Help%20with%20order%20${o.order_id||o.id}" target="_blank"><button class="btn-sm">Need Help?</button></a></div>`}
+        </div>`;
+      }).join('');
+    }
+
+    async function loadWishlist() {
+      try {
+        const res = await fetch(API + '/api/customer/wishlist', { headers: { 'Authorization': 'Bearer ' + token } });
+        const data = await res.json();
+        if (data.success && data.wishlist && data.wishlist.length > 0) renderWishlist(data.wishlist);
+      } catch(e) {}
+    }
+
+    function renderWishlist(items) {
+      document.getElementById('wishGrid').innerHTML = '<div class="wish-grid">' + items.map(i => `<div class="wish-card">
+        <button class="wish-remove" onclick="removeWish('${i.sku}')" title="Remove">✕</button>
+        <a href="../product/?sku=${i.sku}">
+          <img src="${i.image_url||i.image||''}" alt="${i.name||''}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%23f0ebe3%22 width=%22200%22 height=%22200%22/></svg>'">
+          <div class="wish-info"><div class="wish-name">${i.name||''}</div><div class="wish-price">₹${(i.price||0).toLocaleString('en-IN')}</div></div>
+        </a>
+      </div>`).join('') + '</div>';
+    }
+
+    async function removeWish(sku) {
+      try {
+        await fetch(API + '/api/customer/wishlist/' + encodeURIComponent(sku), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } });
+        loadWishlist(); showToast('Removed from wishlist');
+      } catch(e) { showToast('Failed to remove', 'error'); }
+    }
+
+    async function loadReturns() {
+      try {
+        const res = await fetch(API + '/api/customer/return-requests', { headers: { 'Authorization': 'Bearer ' + token } });
+        const data = await res.json();
+        if (data.success && data.requests && data.requests.length > 0) renderReturns(data.requests);
+      } catch(e) {}
+    }
+
+    function renderReturns(requests) {
+      document.getElementById('returnsList').innerHTML = requests.map(r => `<div class="return-card">
+        <div class="return-header">
+          <span class="order-id">${r.request_id||r.id}</span>
+          <span class="order-status ${r.status==='approved'?'status-delivered':r.status==='rejected'?'status-pending':'status-processing'}">${(r.status||'pending').replace(/_/g,' ').toUpperCase()}</span>
+        </div>
+        <div class="return-meta">
+          <div>Order: ${r.order_id||''}</div>
+          <div>Type: ${(r.request_type||'return').charAt(0).toUpperCase()+(r.request_type||'return').slice(1)} &bull; Reason: ${(r.reason_code||r.reason||'').replace(/_/g,' ')}</div>
+          <div>Requested: ${r.created_at?new Date(r.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</div>
+        </div>
+      </div>`).join('');
+    }
+
+    function openReturnModal(orderId) {
+      returnOrderId = orderId;
+      document.getElementById('returnOrderInfo').textContent = 'Order: ' + orderId;
+      document.getElementById('returnModal').classList.add('show');
+    }
+    function closeReturnModal() {
+      document.getElementById('returnModal').classList.remove('show');
+      document.getElementById('returnType').value = 'return';
+      document.getElementById('returnReason').value = '';
+      document.getElementById('returnNotes').value = '';
+      hideError('returnError');
+    }
+
+    async function submitReturnRequest() {
+      const type = document.getElementById('returnType').value;
+      const reason = document.getElementById('returnReason').value;
+      const notes = document.getElementById('returnNotes').value.trim();
+      if (!reason) { showError('returnError', 'Please select a reason'); return; }
+      try {
+        const res = await fetch(API + '/api/customer/orders/' + encodeURIComponent(returnOrderId) + '/return-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ request_type: type, request_scope: 'full_order', reason_code: reason, reason_text: reason.replace(/_/g,' '), customer_note: notes, items: [] })
+        });
+        const data = await res.json();
+        if (data.success) { closeReturnModal(); showToast('Return request submitted!'); loadReturns(); loadOrders(); }
+        else { showError('returnError', data.error || 'Failed to submit'); }
+      } catch(e) { showError('returnError', 'Network error'); }
+    }
+
+    function logout() {
+      token = null;
+      localStorage.removeItem('kaapav_customer_token');
+      document.getElementById('loginSection').style.display = '';
+      document.getElementById('dashboardSection').style.display = 'none';
+    }
+
+    function showError(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
+    function hideError(id) { document.getElementById(id).style.display = 'none'; }
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show ' + (type || 'success');
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer class="kaapav-footer">
+    <div class="kaapav-footer-grid" style="max-width:1200px;margin:0 auto">
+      <div class="kaapav-footer-brand">
+        <img src="../assets/logo.png" onerror="this.src='https://www.kaapav.com/web/image/website/3/logo/KAAPAV?unique=3432751'" alt="KAAPAV" style="max-width:130px">
+        <div class="kaapav-footer-contact">
+          <div>Mobile: <a href="https://wa.me/919148330016?text=Hi" target="_blank" class="footer-contact-link">+91 91483 30016 (WhatsApp Only)</a></div>
+          <div>Email: <a href="mailto:care.kaapav@gmail.com" class="footer-contact-link">care.kaapav@gmail.com</a></div>
+          <div style="margin-top:8px">⏰ 10 AM – 7 PM IST, All Days</div>
+        </div>
+      </div>
+      <div class="kaapav-footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../shop/index.html">Shop All</a></li>
+          <li><a href="../bestsellers/index.html">Bestsellers</a></li>
+          <li><a href="../about-us/index.html">About Us</a></li>
+          <li><a href="../contact-us/index.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="kaapav-footer-col">
+        <h4>Help & Policies</h4>
+        <ul>
+          <li><a href="../shipping-policy/index.html">Shipping Policy</a></li>
+          <li><a href="../return-policy/index.html">Return & Exchange</a></li>
+          <li><a href="../privacy-policy/index.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-service/index.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="kaapav-footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="../category/earrings/index.html">Earrings</a></li>
+          <li><a href="../category/necklaces/index.html">Necklaces</a></li>
+          <li><a href="../category/bracelets/index.html">Bracelets</a></li>
+          <li><a href="../category/rings/index.html">Rings</a></li>
+          <li><a href="../category/pendants/index.html">Pendants</a></li>
+          <li><a href="../category/sets/index.html">Earring Sets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kaapav-footer-bottom" style="max-width:1200px;margin:20px auto 0">© 2026 KAAPAV. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

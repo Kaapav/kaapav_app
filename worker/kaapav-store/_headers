@@ -1,0 +1,14 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+/checkout/*
+  X-Robots-Tag: noindex, nofollow
+/my-account/*
+  X-Robots-Tag: noindex, nofollow
+/admin*
+  X-Robots-Tag: noindex, nofollow
+/cart/*
+  X-Robots-Tag: noindex, follow
+/wishlist/*
+  X-Robots-Tag: noindex, follow
+/assets/v17/*
+  Cache-Control: public, max-age=3600

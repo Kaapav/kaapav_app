@@ -1,0 +1,142 @@
+
+@font-face{font-family:'KAAPAV Atelier Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/v17/11acad388a3ab61da57ffb6b.woff) format('woff')}
+@font-face{font-family:'KAAPAV Atelier Serif';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/v17/eb322a945730dd73426798d7.woff) format('woff')}
+@font-face{font-family:'KAAPAV Atelier Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/v17/619efe9b2622f5b19f7a164a.woff) format('woff')}
+@font-face{font-family:'KAAPAV Atelier Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/v17/b0ab48c805d577ce4bbf9d1a.woff) format('woff')}
+/* V15 — The KAAPAV Atelier typography system.
+   A restrained wine-and-porcelain palette and original photographic compositions. */
+#v10-page:has(.v14-shell){
+ --v10-ink:#3a2932;--v10-muted:#675a55;background:#fcf9f4
+}
+#v10-page .v14-shell,#v10-page:has(.v14-shell) .v13-modal{
+ --sans:'KAAPAV Atelier Sans',Arial,sans-serif;
+ --serif:'KAAPAV Atelier Serif',Georgia,serif;
+ --ink:#35222d;--muted:#665750;--accent:#602e46;--accent-light:#86556a;
+ --paper:#fcf9f4;--line:#e1d5c6;--gold:#b2986e;
+ font-family:var(--sans);color:var(--ink)
+}
+body:has(#v10-page:not([hidden]) .v14-shell) .header{
+ background:#fcf9f4!important;border-bottom-color:#e1d5c6!important
+}
+body:has(#v10-page:not([hidden]) .v14-shell) .header :is(.nav a,.nav summary){
+ font-family:'KAAPAV Atelier Sans',Arial,sans-serif;color:#402b34;letter-spacing:.045em
+}
+#v10-page .v14-shell :is(h1,h2,h3){font-family:var(--serif);font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+#v10-page .v14-shell :is(a,button,input,select):focus-visible{outline-color:#805934!important}
+#v10-page .v14-shell .v12-back{font-size:.78rem;font-weight:700;letter-spacing:.015em;color:#5b434b}
+#v10-page .v14-shell .v12-sku{font-size:.73rem;color:#6f6056;letter-spacing:.045em}
+#v10-page .v14-pdp .v14-product-heading .v10-pdp-title{
+ font-family:var(--serif);font-weight:700;color:#482b3a;font-size:clamp(2.65rem,4.05vw,4.7rem);letter-spacing:-.024em;line-height:1
+}
+#v10-page .v14-pdp .v14-product-heading .v10-meta{font-size:.85rem;letter-spacing:.016em;color:#65544d}
+#v10-page .v14-pdp .v14-title-price .v10-price-line strong{
+ font-family:var(--sans);font-weight:700;color:#602e46;letter-spacing:-.035em;font-variant-numeric:tabular-nums;font-size:1.85rem
+}
+#v10-page .v14-pdp .v14-title-price .v10-price-line s{color:#766760}
+#v10-page .v14-pdp .v10-saving{color:#86543f;font-weight:700;letter-spacing:.02em}
+#v10-page .v14-pdp .v14-title-price .v10-heart{border-color:#cbb8a5;color:#602e46}
+#v10-page .v14-pdp .v14-title-price .v10-heart[aria-pressed=true]{background:#efe1e8;color:#602e46;border-color:#c3a1b5}
+.v14-shell :is(.v14-view-label,.v14-secondary-action){background:#fcf9f4ed;color:#543647;font-weight:700;letter-spacing:.085em}
+#v10-page .v14-pdp .v10-thumb[aria-pressed=true]{border-color:#602e46}
+#v10-page .v14-pdp .v10-photo-index{color:#665750;font-variant-numeric:tabular-nums;font-size:.76rem}
+#v10-page .v14-pdp .v10-photo-ui button.v11-full-photo{color:#602e46;font-weight:700;font-size:.76rem}
+#v10-page .v14-pdp .v14-purchase-bar .v10-buy-actions .btn{
+ font-family:var(--sans)!important;font-size:.8rem!important;letter-spacing:.10em!important;border-radius:3px!important;font-weight:700!important
+}
+#v10-page .v14-pdp .v10-buy-actions .btn-primary{background:#602e46;border-color:#602e46;color:#fffaf4;box-shadow:none}
+#v10-page .v14-pdp .v10-buy-actions .btn-primary:hover{background:#482337;border-color:#482337}
+#v10-page .v14-pdp .v10-buy-actions .btn-outline{color:#602e46;border-color:#946e7e;background:transparent;box-shadow:none}
+#v10-page .v14-pdp .v10-buy-actions .btn-outline:hover{background:#f1e6e8}
+#v10-page .v14-pdp .v10-qty-row{color:#665750;font-weight:700}
+#v10-page .v14-pdp .v10-stepper{border-color:#d4c4b5;color:#482b3a;border-radius:3px}
+#v10-page .v14-pdp .v14-service .v13-service-row{font-size:.76rem;color:#62534d}
+#v10-page .v14-pdp .v14-service .v10-secondary{font-size:.77rem;color:#602e46;font-weight:700}
+#v10-page .v14-description h2{
+ font-family:var(--serif);font-weight:700;font-size:clamp(2rem,2.7vw,3.05rem);color:#482b3a;letter-spacing:-.025em;line-height:1.05
+}
+#v10-page .v14-description p{font-size:.91rem;color:#574b46;line-height:1.79}
+#v10-page .v14-description .v12-specification{font-size:.82rem;color:#5d5048}
+#v10-page .v14-pdp .v10-accordions summary{font-family:var(--sans);font-size:.89rem;color:#482b3a}
+#v10-page .v14-pdp .v10-accordions p{font-size:.86rem;color:#5e514a}
+#v10-page .v14-pdp .v10-section-title h2{font-size:clamp(2.2rem,3.2vw,3.8rem);color:#482b3a;font-weight:700;letter-spacing:-.026em}
+#v10-page .v14-pdp .v10-section-title a{color:#602e46;font-size:.8rem}
+#v10-page .v14-collection .v14-collection-stage{background:#492e40;color:#fff8eb}
+#v10-page .v14-collection .v14-stage-copy .v12-back{color:#f0dfcc}
+#v10-page .v14-collection .v14-deck-title h1{
+ font-family:var(--serif);font-weight:700;color:#f5dfba;font-size:clamp(3.5rem,5.8vw,6.3rem);
+ letter-spacing:-.028em;line-height:1;text-wrap:balance
+}
+#v10-page .v14-collection .v14-collection-stage.is-compact .v14-deck-title h1{font-size:clamp(2.4rem,4.2vw,4.4rem)}
+#v10-page .v14-collection .v14-deck-title #v12-count{color:#e6d4c2;font-size:.74rem;font-weight:700;letter-spacing:.115em}
+.v14-shell #v14-feature-caption{border-color:#bba2817d}
+.v14-shell .v14-feature-name{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2vw,2.05rem);line-height:1.08;color:#fff9f0;letter-spacing:0}
+.v14-shell .v14-feature-price{color:#fae5c5;font-size:.93rem;letter-spacing:.015em;font-weight:700}
+.v14-shell .v14-feature-price s{color:#dcc5bf;font-weight:400;font-size:.79rem}
+.v14-shell .v14-spot.active{outline-color:#e8d6b6}
+.v14-shell .v14-spot-link{color:#543647;background:#fcf9f4ef;font-size:.73rem;letter-spacing:.025em}
+.v14-shell .v14-stage-foot{border-color:#bba28172}
+.v14-shell .v14-deck-controls{color:#f2e0ca;font-size:.78rem;font-weight:700}
+.v14-shell .v14-deck-controls button{border-color:#c6ac87;color:#f9eace}
+.v14-shell .v14-deck-controls button:hover{background:#f2e2c7;color:#492e40}
+.v14-shell .v14-browse-all{color:#fff6e8;letter-spacing:.02em;font-weight:700}
+.v14-shell .v14-browse-all span{color:#f5dfba}
+#v10-page .v14-collection .v10-category-strip a{font-size:.87rem;color:#675750;letter-spacing:.008em}
+#v10-page .v14-collection .v10-category-strip a.active{color:#602e46;font-weight:700}
+#v10-page .v14-collection .v10-category-strip a.active:after{background:#602e46}
+.v14-shell .v13-search-box input{color:#402c36;font-size:.89rem}
+.v14-shell .v13-search-box input::placeholder{color:#776961}
+.v14-shell .v13-filter-button,.v14-shell .v13-search-box svg{color:#602e46}
+.v14-shell .v13-sort-box,.v14-shell .v13-active-row{color:#6d5e56}
+.v14-shell .v13-sort-box select{color:#482b3a}
+.v14-shell .v13-density button[aria-pressed=true]{background:#efe2e6;color:#602e46}
+.v14-shell #v13-filter-count{background:#602e46}
+.v14-shell #v13-chips button{color:#602e46;border-color:#c8b7a7}
+#v10-page .v14-collection #v10-shop-count{color:#72645b}
+#v10-page .v14-shell .v10-card-name{
+ font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.13;min-height:2.26em;letter-spacing:-.012em;color:#4a303c
+}
+#v10-page .v14-shell .v10-card-category{color:#6d5d53;font-size:.78rem;letter-spacing:.025em}
+#v10-page .v14-shell .v10-card-price{font-family:var(--sans);color:#602e46;font-size:1.02rem;font-weight:700;letter-spacing:-.018em}
+#v10-page .v14-shell .v10-card-price s{color:#756760}
+#v10-page .v14-shell .v10-card-stock{color:#86543f}
+#v10-page .v14-shell .v12-card-bottom{border-top-color:#e1d5c6}
+#v10-page .v14-shell .v13-quick-btn{color:#675750!important;font-size:.79rem!important}
+#v10-page .v14-shell .v10-card-btn{color:#602e46!important;font-size:.79rem!important}
+#v10-page .v14-shell .v10-card-tag{background:#fcf9f4;color:#602e46}
+#v10-page .v14-shell .v10-card .v10-heart,#v10-page .v14-shell .v10-card-photos button{color:#602e46;background:#fcf9f4ed}
+#v10-page:has(.v14-shell) .v13-modal{background:#fcf9f4;color:#35222d}
+#v10-page:has(.v14-shell) .v13-modal h2{font-family:var(--serif);font-weight:700;color:#482b3a;letter-spacing:-.02em}
+#v10-page:has(.v14-shell) .v13-modal :is(button,select,input){font-family:var(--sans)}
+#v10-page:has(.v14-shell) .v13-filter-footer{background:#fcf9f4}
+#v10-page:has(.v14-shell) :is(.v13-filter-footer .btn,.v13-quick-add){background:#602e46;border-color:#602e46;color:#fffaf4;border-radius:3px!important}
+#v10-page:has(.v14-shell) :is(.v13-text-btn,.v13-quick-link,.v13-icon-button,.v13-quick-info .v10-price-line strong){color:#602e46}
+#v10-page:has(.v14-shell) .v13-quick-category{color:#805a3b}
+#v10-page:has(.v14-shell) .v13-filter-content .v10-field label{color:#482b3a}
+@media(max-width:780px){
+ #v10-page .v14-pdp .v14-product-heading .v10-pdp-title{font-size:clamp(2.12rem,8.5vw,3.35rem);line-height:1.02;letter-spacing:-.021em}
+ #v10-page .v14-pdp .v14-product-heading .v10-meta{font-size:.78rem}
+ #v10-page .v14-pdp .v14-title-price .v10-price-line strong{font-size:1.38rem}
+ #v10-page .v14-pdp .v14-purchase-bar .v10-buy-actions .btn{font-size:.76rem!important;letter-spacing:.06em!important}
+ #v10-page .v14-description h2{font-size:2.15rem}
+ #v10-page .v14-description p{font-size:.87rem}
+ #v10-page .v14-collection .v14-deck-title h1{font-size:clamp(2.55rem,10vw,3.8rem);letter-spacing:-.025em}
+ #v10-page .v14-collection .v14-collection-stage.is-compact .v14-deck-title h1{font-size:clamp(2.3rem,8vw,3.2rem)}
+ #v10-page .v14-collection .v14-deck-title #v12-count{font-size:.64rem;letter-spacing:.045em}
+ .v14-shell .v14-feature-name{font-size:1.17rem;line-height:1.13}
+ .v14-shell .v14-feature-price{font-size:.85rem}
+ .v14-shell .v14-spot-link{font-size:.63rem}
+ .v14-shell .v14-deck-controls{font-size:.72rem}
+ .v14-shell .v14-browse-all{font-size:.72rem}
+ #v10-page .v14-shell .v10-card-name{font-size:1.24rem;line-height:1.12;min-height:2.24em}
+ #v10-page .v14-shell .v10-card-price{font-size:.94rem}
+ #v10-page .v14-shell .v10-card-category{font-size:.73rem}
+ #v10-page .v14-shell .v13-quick-btn,#v10-page .v14-shell .v10-card-btn{font-size:.73rem!important}
+ #v10-page .v14-collection .v10-category-strip a{font-size:.82rem}
+ .v14-shell .v13-search-box input{font-size:.83rem}
+}
+@media(max-width:350px){
+ #v10-page .v14-collection .v14-deck-title h1{font-size:2.4rem}
+ .v14-shell .v14-feature-name{font-size:1.06rem}
+ #v10-page .v14-shell .v10-card-name{font-size:1.17rem}
+}
+

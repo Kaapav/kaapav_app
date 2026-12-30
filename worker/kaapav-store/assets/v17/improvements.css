@@ -1,0 +1,21 @@
+/* V17.1: minimal conversion polish using the approved atelier palette. */
+.v171-reassurance{max-width:1480px;margin:0 auto;padding:12px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;background:#fcf9f4;color:#35222d;border-bottom:1px solid #e1d5c6;font-size:12px;line-height:1.55}
+.v171-reassurance strong{font-weight:700}
+.v171-reassurance a{color:#602e46;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#v10-page .v171-delivery{width:100%;min-width:0;padding:13px 0 10px;border-top:1px solid #e1d5c6}
+#v10-page .v171-delivery label{display:block;font-size:13px;font-weight:700;color:#35222d;margin-bottom:8px}
+#v10-page .v171-postal-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#v10-page .v171-postal-row input{width:100%;min-width:0;border:1px solid #d6c8bc;background:#fffdfa;color:#35222d;border-radius:3px;padding:10px 12px;font-size:16px;line-height:1.25;min-height:44px}
+#v10-page .v171-postal-row button{min-height:44px;padding:8px 16px;border:1px solid #602e46;color:#602e46;background:transparent;border-radius:3px;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer}
+#v10-page .v171-postal-row button:disabled{opacity:.6;cursor:wait}
+.v171-postal-row input[aria-invalid=true]{border-color:#a1253c!important}
+.v171-delivery .v171-summary,.v171-delivery [data-v171-result]{margin:8px 0 0;font-size:12px;line-height:1.55;color:#665750}
+.v171-delivery [data-v171-result]:empty{display:none}
+.v171-delivery [data-v171-result][data-state=ok]{color:#315b41}
+.v171-delivery [data-v171-result][data-state=error]{color:#a1253c}
+.v171-fit{font-size:13px;line-height:1.6;margin-top:12px;color:#665750}
+.v171-fit a{color:#602e46;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+:where(a,button,input,select,summary):focus-visible{outline:2px solid #602e46!important;outline-offset:3px!important}
+.v171-lite .hero-scene,.v171-lite .v4-reveal,.v171-lite .v4-offscreen{animation:none!important;transition:none!important}
+@media(max-width:599px){.v171-reassurance{gap:4px 10px;text-align:center;font-size:11px;padding:10px 14px}.v171-reassurance strong{display:inline}.v171-delivery{padding-top:12px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{scroll-behavior:auto!important}.v171-delivery :is(input,button){transition:none!important}}

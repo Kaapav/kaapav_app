@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /my-account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /wishlist
+Sitemap: https://www.kaapav.com/sitemap.xml

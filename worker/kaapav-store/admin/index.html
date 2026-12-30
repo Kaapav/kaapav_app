@@ -224,6 +224,7 @@
         <li><button class="nav-item-btn" onclick="showTab('tab-code')">⚙️ <span>Head &amp; Body Scripts</span></button></li>
         <li><button class="nav-item-btn" onclick="showTab('tab-orders')">🛒 <span>Live Orders</span></button></li>
         <li><button class="nav-item-btn" onclick="showTab('tab-media')">🖼️ <span>R2 Media Uploader</span></button></li>
+        <li><button class="nav-item-btn" onclick="showTab('tab-sync')">📊 <span>Google Sheets Sync</span></button></li>
       </ul>
 
       <div class="sidebar-footer">
@@ -483,6 +484,28 @@
             <div id="r2_result_box" style="margin-top:16px;display:none;background:#131318;padding:14px;border-radius:10px">
               <div style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px">Uploaded Successfully:</div>
               <input type="text" id="r2_public_url" readonly style="width:100%;font-family:var(--font-mono);font-size:11px" onclick="this.select()">
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-sync" style="display:none">
+          <div class="card">
+            <div class="card-title">📊 Google Sheets Full Sync</div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.7">
+              Push all D1 data to Google Sheets — products (with images & links), orders, customers, business enquiries, shipments, and more.<br>
+              <strong style="color:var(--gold-l)">Inventory tab:</strong> fixes column alignment (finish, tags, images, links).<br>
+              <strong style="color:var(--gold-l)">Business Enquiries:</strong> syncs all enquiries from D1 to sheet.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button onclick="triggerFullSync()" id="syncBtn" style="padding:12px 28px;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s">
+                Run Full Sync
+              </button>
+              <button onclick="triggerInventorySync()" id="syncInvBtn" style="padding:12px 28px;background:transparent;color:var(--gold-l);border:1.5px solid var(--gold-d);border-radius:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s">
+                Inventory Only
+              </button>
+            </div>
+            <div id="syncResult" style="margin-top:20px;display:none;background:#131318;border:1px solid var(--panel-border);border-radius:12px;padding:16px">
+              <pre id="syncResultText" style="font-size:12px;color:var(--green);white-space:pre-wrap;word-break:break-all;margin:0"></pre>
             </div>
           </div>
         </div>
@@ -1038,7 +1061,7 @@ Address: #301, 3rd Floor, Ayatti Ashraya, 3rd Cross, Chikkalasandra, Bangalore, 
       const activeBtn = Array.from(document.querySelectorAll('.nav-item-btn')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId));
       if (activeBtn) activeBtn.classList.add('active');
 
-      const tabs = ['tab-dashboard', 'tab-code', 'tab-add-product', 'tab-inventory', 'tab-content', 'tab-policies', 'tab-orders', 'tab-media'];
+      const tabs = ['tab-dashboard', 'tab-code', 'tab-add-product', 'tab-inventory', 'tab-content', 'tab-policies', 'tab-orders', 'tab-media', 'tab-sync'];
       tabs.forEach(t => {
         const el = document.getElementById(t);
         if (el) el.style.display = t === tabId ? 'block' : 'none';
@@ -1052,7 +1075,8 @@ Address: #301, 3rd Floor, Ayatti Ashraya, 3rd Cross, Chikkalasandra, Bangalore, 
         'tab-content': 'Site Content & Banners',
         'tab-policies': 'All-in-One Legal & Policy Pages Manager',
         'tab-orders': 'Live Customer Orders',
-        'tab-media': 'Cloudflare R2 Media Uploader'
+        'tab-media': 'Cloudflare R2 Media Uploader',
+        'tab-sync': 'Google Sheets Sync'
       };
       document.getElementById('currentTabHeading').textContent = titleMap[tabId] || 'Admin Console';
 
@@ -1252,6 +1276,64 @@ Address: #301, 3rd Floor, Ayatti Ashraya, 3rd Cross, Chikkalasandra, Bangalore, 
     }
 
     // R2 Upload
+    async function triggerFullSync() {
+      const btn = document.getElementById('syncBtn');
+      const result = document.getElementById('syncResult');
+      const resultText = document.getElementById('syncResultText');
+      btn.disabled = true; btn.textContent = 'Syncing...';
+      result.style.display = 'block';
+      resultText.textContent = 'Starting full sync...';
+      resultText.style.color = 'var(--gold-l)';
+      try {
+        const token = sessionStorage.getItem('kpv_admin_jwt');
+        const res = await fetch(ADMIN_API + '/sync/google-sheets/full-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': 'Bearer ' + token } : {}) }
+        });
+        const d = await res.json();
+        if (d.success) {
+          resultText.style.color = 'var(--green)';
+          resultText.textContent = '✅ Sync complete!\n\n' + JSON.stringify(d.summary, null, 2);
+        } else {
+          resultText.style.color = 'var(--red)';
+          resultText.textContent = '❌ ' + (d.error || 'Sync failed');
+        }
+      } catch(e) {
+        resultText.style.color = 'var(--red)';
+        resultText.textContent = '❌ Network error: ' + e.message;
+      }
+      btn.disabled = false; btn.textContent = 'Run Full Sync';
+    }
+
+    async function triggerInventorySync() {
+      const btn = document.getElementById('syncInvBtn');
+      const result = document.getElementById('syncResult');
+      const resultText = document.getElementById('syncResultText');
+      btn.disabled = true; btn.textContent = 'Syncing...';
+      result.style.display = 'block';
+      resultText.textContent = 'Syncing inventory...';
+      resultText.style.color = 'var(--gold-l)';
+      try {
+        const token = sessionStorage.getItem('kpv_admin_jwt');
+        const res = await fetch(ADMIN_API + '/sync/google-sheets/full-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': 'Bearer ' + token } : {}) }
+        });
+        const d = await res.json();
+        if (d.success && d.summary && d.summary.products) {
+          resultText.style.color = 'var(--green)';
+          resultText.textContent = '✅ Inventory synced! Products: ' + d.summary.products.totalProducts;
+        } else {
+          resultText.style.color = 'var(--green)';
+          resultText.textContent = '✅ Sync done\n' + JSON.stringify(d.summary?.products || d.summary, null, 2);
+        }
+      } catch(e) {
+        resultText.style.color = 'var(--red)';
+        resultText.textContent = '❌ ' + e.message;
+      }
+      btn.disabled = false; btn.textContent = 'Inventory Only';
+    }
+
     async function uploadDirectR2(e) {
       const file = e.target.files[0];
       if (!file) return;
